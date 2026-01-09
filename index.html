@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>BlackWhite | Login</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        background: #000;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: #fff;
+        width: 360px;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    }
+
+    /* LOGO SEM BORDA */
+    #logo {
+        width: 160px;
+        height: 160px;
+        object-fit: contain;
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        color: #000;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #000;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #000;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #333;
+    }
+
+    #erro {
+        margin-top: 10px;
+        color: red;
+        font-size: 14px;
+    }
+
+    #adminArea {
+        display: none;
+    }
+
+    .upload {
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOGO -->
+    <img id="logo" alt="Logo BlackWhite">
+
+    <!-- LOGIN -->
+    <div id="loginArea">
+        <h2>Acesso ao Sistema</h2>
+
+        <input type="text" id="usuario" placeholder="Usuário">
+        <input type="password" id="senha" placeholder="Senha">
+
+        <button onclick="login()">Entrar</button>
+        <div id="erro"></div>
+    </div>
+
+    <!-- ÁREA ADMIN -->
+    <div id="adminArea">
+        <h2>Administrador</h2>
+        <p style="font-size:14px; margin-bottom:10px;">
+            Somente o administrador pode alterar a logo
+        </p>
+
+        <input class="upload" type="file" accept="image/*" onchange="trocarLogo(event)">
+        <button onclick="logout()">Sair</button>
+    </div>
+
+</div>
+
+<script>
+    const adminUsuario = "luis.henr";
+    const adminSenha = "41781049";
+
+    // CARREGA LOGO SALVA PARA TODOS
+    window.onload = function () {
+        const logoSalva = localStorage.getItem("logoBlackWhite");
+        if (logoSalva) {
+            document.getElementById("logo").src = logoSalva;
+        }
+    };
+
+    function login() {
+        const user = document.getElementById("usuario").value;
+        const pass = document.getElementById("senha").value;
+
+        if (user === adminUsuario && pass === adminSenha) {
+            document.getElementById("loginArea").style.display = "none";
+            document.getElementById("adminArea").style.display = "block";
+            document.getElementById("erro").innerText = "";
+            alert("Bem-vindo, Administrador BlackWhite");
+        } else {
+            document.getElementById("erro").innerText =
+                "Usuário ou senha inválidos";
+        }
+    }
+
+    function trocarLogo(event) {
+        const arquivo = event.target.files[0];
+        if (!arquivo) return;
+
+        const reader = new FileReader();
+        reader.onload = function () {
+            const imgBase64 = reader.result;
+            document.getElementById("logo").src = imgBase64;
+            localStorage.setItem("logoBlackWhite", imgBase64);
+        };
+        reader.readAsDataURL(arquivo);
+    }
+
+    function logout() {
+        location.reload();
+    }
+</script>
+
+</body>
+</html>
